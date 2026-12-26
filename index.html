@@ -7,10 +7,10 @@
 <style>
 *{box-sizing:border-box}
 :root{--navy:#0f2a4a;--blue:#2563eb;--line:#e2e8f0;--muted:#64748b}
-body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#eef4ff,#f8fafc 60%);min-height:100vh;color:#0f172a}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,#eef4ff,#f8fafc 60%);min-height:100vh;color:#0f172a;display:flex;flex-direction:column}
 header{background:linear-gradient(100deg,var(--navy),var(--blue));color:#fff;padding:20px 28px;font-size:1.45rem;font-weight:700;box-shadow:0 3px 14px #0f2a4a33}
 header small{display:block;font-size:.85rem;font-weight:400;opacity:.8}
-.layout{display:flex;gap:24px;max-width:1200px;margin:26px auto;padding:0 16px;align-items:flex-start}
+.layout{display:flex;gap:24px;max-width:1200px;width:100%;margin:26px auto;padding:0 16px;align-items:flex-start}
 nav{display:flex;flex-direction:column;gap:4px;width:230px;flex-shrink:0;background:#fff;padding:12px;border-radius:16px;box-shadow:0 4px 20px #0f2a4a12}
 nav button{background:none;color:#334155;text-align:left;font-weight:500}
 nav button:hover{background:#eef4ff}
@@ -37,11 +37,12 @@ tr:hover td{background:#f8faff}
 .card{padding:20px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
 .card b{display:block;font-size:1.6rem;margin-top:6px;overflow-wrap:anywhere}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
+footer{margin-top:auto;padding:16px;text-align:center;background:var(--navy);color:#fff;font-size:.9rem}
 @media(max-width:700px){.layout{flex-direction:column;align-items:stretch}nav{width:auto;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap}main{padding:20px}}
 </style>
 </head>
 <body>
-<header>🏦 Bank Management System<small>Accounts, payments aur history ek jagah</small></header>
+<header>🏦 Bank Management System<small>Accounts, payments and history in one place</small></header>
 <div class="layout">
   <nav id="nav"></nav>
   <main>
@@ -51,6 +52,7 @@ tr:hover td{background:#f8faff}
     <div class="scroll" id="out"></div>
   </main>
 </div>
+<footer>&copy; 2026 Dezyne E'cole College &nbsp;|&nbsp; Developed by Dikshita</footer>
 <script>
 const KEY = "bankData";
 let db;
@@ -208,7 +210,7 @@ function dashboard() {
 }
 
 function download(file, rows) {
-  if (!rows.length) return message("Abhi koi data nahi hai.", "error");
+  if (!rows.length) return message("No data available yet.", "error");
   // a leading = + - @ would run as a formula in Excel, so it is prefixed with '
   const cell = v => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
   const csv = [Object.keys(rows[0]), ...rows.map(Object.values)].map(r => r.map(cell).join(",")).join("\r\n");
